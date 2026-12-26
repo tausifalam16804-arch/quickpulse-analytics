@@ -1,0 +1,102 @@
+{
+  "overall_status": "PASS",
+  "date_range": {
+    "start": "2025-12-01",
+    "end": "2026-11-30"
+  },
+  "table_counts": {
+    "dim_cities": 6,
+    "dim_dark_stores": 18,
+    "dim_products": 120,
+    "dim_customers": 4500,
+    "dim_riders": 350,
+    "fact_orders": 41261,
+    "fact_order_items": 178150,
+    "fact_deliveries": 39680,
+    "fact_inventory_snapshots": 39420,
+    "fact_experiment_assignments": 4362
+  },
+  "negative_cm2_orders": {
+    "count": 3532,
+    "pct_of_delivered": 8.9
+  },
+  "checks": [
+    {
+      "check": "Foreign key integrity",
+      "status": "PASS",
+      "observed": 0,
+      "expectation": "== 0",
+      "detail": ""
+    },
+    {
+      "check": "All warehouse tables populated",
+      "status": "PASS",
+      "observed": {
+        "dim_cities": 6,
+        "dim_dark_stores": 18,
+        "dim_products": 120,
+        "dim_customers": 4500,
+        "dim_riders": 350,
+        "fact_orders": 41261,
+        "fact_order_items": 178150,
+        "fact_deliveries": 39680,
+        "fact_inventory_snapshots": 39420,
+        "fact_experiment_assignments": 4362
+      },
+      "expectation": "All > 0",
+      "detail": ""
+    },
+    {
+      "check": "No nulls in critical order fields",
+      "status": "PASS",
+      "observed": 0,
+      "expectation": "== 0",
+      "detail": ""
+    },
+    {
+      "check": "Net revenue identity reconciliation",
+      "status": "PASS",
+      "observed": 0.0,
+      "expectation": "<= \u20b90.02",
+      "detail": "net_revenue == gross - discount + delivery_fee + platform_fee"
+    },
+    {
+      "check": "CM1 identity reconciliation",
+      "status": "PASS",
+      "observed": 0.0,
+      "expectation": "<= \u20b90.02",
+      "detail": "cm1 == net_revenue - cogs"
+    },
+    {
+      "check": "CM2 identity reconciliation",
+      "status": "PASS",
+      "observed": 0.0,
+      "expectation": "<= \u20b90.02",
+      "detail": "cm2 == cm1 - rider_payout - packaging - pg_fee"
+    },
+    {
+      "check": "Order items sum matches order GMV",
+      "status": "PASS",
+      "observed": 0.0,
+      "expectation": "<= \u20b90.02",
+      "detail": ""
+    },
+    {
+      "check": "Delivered orders match delivery telemetry 1:1",
+      "status": "PASS",
+      "observed": {
+        "delivered_orders": 39680,
+        "telemetry_rows": 39680
+      },
+      "expectation": "equal",
+      "detail": ""
+    },
+    {
+      "check": "Delivery telemetry & SLA flag consistency",
+      "status": "PASS",
+      "observed": 0,
+      "expectation": "== 0",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+customer_id,city_id,primary_store_id,signup_date,acquisition_channel,is_pass_member
+1,2,6,2025-07-08,Organic,0
+2,6,17,2026-01-17,App Install,0
+3,1,2,2025-10-04,App Install,1
+4,4,12,2026-10-09,Organic,0
+5,2,4,2026-03-13,Paid Social,1
+6,2,5,2026-02-03,Search Ads,0
+7,4,10,2025-12-18,Referral,1
+8,2,5,2025-11-24,Search Ads,0
+9,5,15,2025-11-17,Referral,1
+10,1,1,2026-03-18,App Install,1
+11,3,8,2026-03-08,App Install,0
+12,5,13,2025-10-01,Referral,0
+13,2,4,2025-09-30,Organic,1
+14,3,8,2025-08-14,Referral,0
+15,2,6,2026-08-12,Referral,0
+16,3,9,2025-09-29,Organic,1
+17,1,3,2025-08-03,Paid Social,0
+18,3,8,2026-02-05,Organic,1
+19,1,3,2026-03-22,Search Ads,0
+20,2,5,2026-04-24,App Install,0
+21,6,16,2026-01-17,Paid Social,0
+22,5,15,2025-10-23,Search Ads,0
+23,2,5,2025-08-06,Referral,0
+24,2,5,2025-08-27,Organic,0
+25,3,8,2026-02-15,Paid Social,0
+26,2,4,2025-10-28,Paid Social,0
+27,4,10,2025-11-13,Search Ads,0
+28,4,11,2026-06-24,Referral,0
+29,6,17,2025-12-29,Organic,0
+30,3,7,2025-07-20,Organic,1
+31,2,5,2025-06-20,Organic,0
+32,5,13,2026-08-12,Search Ads,0
+33,2,6,2026-08-24,Search Ads,0
+34,6,16,2025-06-29,Search Ads,1
+35,1,3,2025-12-01,Organic,0
+36,2,5,2025-11-17,Paid Social,0
+37,3,9,2025-06-30,Search Ads,0
+38,2,4,2026-05-11,Search Ads,0
+39,1,2,2026-07-19,Referral,0
+40,2,6,2025-06-27,Organic,0

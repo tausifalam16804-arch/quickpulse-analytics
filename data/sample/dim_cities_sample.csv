@@ -1,0 +1,7 @@
+city_id,city_name,tier,base_demand_index,avg_rider_wage_inr_hr,monsoon_intensity,lat,lon
+1,Mumbai,Tier-1,1.28,125.0,1.35,19.076,72.8777
+2,Bengaluru,Tier-1,1.24,122.0,0.95,12.9716,77.5946
+3,Delhi NCR,Tier-1,1.18,112.0,0.55,28.6139,77.209
+4,Hyderabad,Tier-1,0.92,102.0,0.72,17.385,78.4867
+5,Pune,Tier-2,0.8,96.0,0.88,18.5204,73.8567
+6,Chennai,Tier-1,0.86,100.0,0.82,13.0827,80.2707

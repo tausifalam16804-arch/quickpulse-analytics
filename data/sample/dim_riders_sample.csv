@@ -1,0 +1,41 @@
+rider_id,store_id,shift,vehicle_type,joining_date,experience_months,base_cost_per_order_inr
+1,1,Night,EV,2024-10-17,25,31.76
+2,1,Evening,Petrol Bike,2024-12-06,24,35.34
+3,1,Afternoon,EV,2026-07-20,4,29.47
+4,1,Evening,Petrol Bike,2024-06-29,29,34.27
+5,1,Evening,EV,2026-07-01,5,29.75
+6,1,Night,EV,2025-09-12,14,30.23
+7,1,Evening,EV,2024-08-24,27,30.65
+8,1,Night,Petrol Bike,2025-01-20,22,32.9
+9,1,Night,Petrol Bike,2024-08-08,28,31.18
+10,1,Morning,Petrol Bike,2026-07-09,4,32.55
+11,1,Morning,EV,2025-08-26,15,30.48
+12,1,Evening,Petrol Bike,2025-08-29,15,33.94
+13,1,Afternoon,EV,2025-08-14,15,30.02
+14,1,Evening,EV,2025-04-21,19,32.14
+15,1,Night,EV,2024-08-21,27,29.17
+16,1,Evening,Petrol Bike,2026-03-28,8,34.32
+17,1,Evening,Petrol Bike,2024-12-09,24,34.53
+18,1,Morning,EV,2026-05-19,6,29.1
+19,1,Morning,EV,2026-03-22,8,32.05
+20,1,Evening,EV,2026-01-02,11,29.08
+21,1,Night,Petrol Bike,2026-08-15,3,35.0
+22,1,Night,Petrol Bike,2025-11-30,12,35.08
+23,2,Evening,Petrol Bike,2024-09-04,27,34.28
+24,2,Night,EV,2026-07-09,4,32.54
+25,2,Evening,Petrol Bike,2024-07-23,28,32.15
+26,2,Night,EV,2024-12-21,23,30.32
+27,2,Evening,EV,2025-06-14,17,28.14
+28,2,Afternoon,Petrol Bike,2024-10-23,25,33.32
+29,2,Evening,EV,2025-07-07,17,28.75
+30,2,Evening,EV,2025-12-22,11,30.68
+31,2,Afternoon,EV,2025-10-24,13,29.79
+32,2,Evening,EV,2026-02-03,10,30.02
+33,2,Afternoon,EV,2026-04-04,8,31.88
+34,2,Morning,EV,2025-03-01,21,29.93
+35,2,Morning,EV,2026-04-03,8,28.83
+36,2,Night,Petrol Bike,2026-10-23,1,34.32
+37,2,Morning,EV,2026-10-19,1,29.86
+38,2,Evening,Petrol Bike,2024-09-24,26,32.69
+39,2,Evening,Petrol Bike,2026-02-16,9,32.69
+40,2,Night,EV,2026-05-17,6,32.47

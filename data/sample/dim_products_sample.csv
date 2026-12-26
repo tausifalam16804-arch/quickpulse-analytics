@@ -1,0 +1,41 @@
+product_id,sku_code,product_name,category,mrp_inr,selling_price_inr,unit_cost_inr,is_perishable,margin_pct
+1,FRE-001,Robusta Bananas 6pc,Fresh Produce,48.0,42.0,30.42,1,27.57
+2,FRE-002,Farm Tomatoes 1kg,Fresh Produce,45.0,38.0,29.18,1,23.21
+3,FRE-003,Red Onions 1kg,Fresh Produce,50.0,44.0,30.92,1,29.73
+4,FRE-004,Fresh Coriander 100g,Fresh Produce,20.0,16.0,12.53,1,21.69
+5,FRE-005,Green Chillies 100g,Fresh Produce,22.0,18.0,13.31,1,26.06
+6,FRE-006,Baby Spinach 250g,Fresh Produce,35.0,30.0,21.52,1,28.27
+7,FRE-007,Shimla Apples 4pc,Fresh Produce,145.0,128.0,99.51,1,22.26
+8,FRE-008,Fresh Avocados 2pc,Fresh Produce,220.0,189.0,148.1,1,21.64
+9,FRE-009,Seedless Grapes 500g,Fresh Produce,95.0,82.0,61.39,1,25.13
+10,FRE-010,Potatoes 1kg,Fresh Produce,42.0,36.0,25.54,1,29.06
+11,FRE-011,English Cucumber 500g,Fresh Produce,38.0,32.0,23.44,1,26.75
+12,FRE-012,Capsicum Mix 500g,Fresh Produce,68.0,59.0,46.21,1,21.68
+13,FRE-013,Fresh Lemon 6pc,Fresh Produce,32.0,26.0,18.68,1,28.15
+14,FRE-014,Pomegranate 4pc,Fresh Produce,175.0,152.0,111.01,1,26.97
+15,FRE-015,Carrots Ooty 500g,Fresh Produce,40.0,34.0,24.89,1,26.79
+16,FRE-016,Button Mushrooms 200g,Fresh Produce,65.0,56.0,40.19,1,28.23
+17,FRE-017,Broccoli Florets 250g,Fresh Produce,75.0,64.0,45.22,1,29.34
+18,FRE-018,Ginger Fresh 200g,Fresh Produce,38.0,32.0,24.85,1,22.34
+19,FRE-019,Garlic Peeled 200g,Fresh Produce,58.0,49.0,38.08,1,22.29
+20,FRE-020,Tender Coconut 1pc,Fresh Produce,72.0,65.0,50.54,1,22.25
+21,DAI-021,Full Cream Milk 1L,Dairy & Breakfast,70.0,68.0,58.17,1,14.46
+22,DAI-022,Toned Milk 500ml,Dairy & Breakfast,30.0,29.0,22.74,1,21.59
+23,DAI-023,Fresh Malai Curd 400g,Dairy & Breakfast,42.0,38.0,30.31,1,20.24
+24,DAI-024,Whole Wheat Bread 400g,Dairy & Breakfast,52.0,48.0,39.43,1,17.85
+25,DAI-025,Salted Butter 100g,Dairy & Breakfast,62.0,58.0,48.52,1,16.34
+26,DAI-026,Farm Fresh Eggs 6pc,Dairy & Breakfast,68.0,60.0,51.38,1,14.37
+27,DAI-027,Malai Paneer 200g,Dairy & Breakfast,98.0,90.0,70.61,1,21.54
+28,DAI-028,Greek Yogurt Plain 100g,Dairy & Breakfast,55.0,49.0,39.44,1,19.51
+29,DAI-029,Rolled Oats 500g,Dairy & Breakfast,135.0,118.0,95.21,0,19.31
+30,DAI-030,Cheese Slices 200g,Dairy & Breakfast,148.0,132.0,110.22,1,16.5
+31,DAI-031,Crunchy Peanut Butter 350g,Dairy & Breakfast,185.0,159.0,133.02,0,16.34
+32,DAI-032,Corn Flakes 475g,Dairy & Breakfast,210.0,182.0,149.18,0,18.03
+33,DAI-033,Idli Dosa Batter 1kg,Dairy & Breakfast,88.0,79.0,62.05,1,21.46
+34,DAI-034,Almond Milk Unsweet 1L,Dairy & Breakfast,295.0,259.0,207.1,1,20.04
+35,DAI-035,Brown Bread 400g,Dairy & Breakfast,55.0,50.0,41.09,1,17.82
+36,DAI-036,Probiotic Buttermilk 200ml,Dairy & Breakfast,25.0,22.0,18.0,1,18.18
+37,DAI-037,Classic Mayonnaise 250g,Dairy & Breakfast,99.0,86.0,71.93,0,16.36
+38,DAI-038,Strawberry Jam 200g,Dairy & Breakfast,92.0,79.0,65.59,0,16.97
+39,DAI-039,Farm Eggs Pack 12pc,Dairy & Breakfast,125.0,112.0,95.0,1,15.18
+40,DAI-040,Fresh Cream 250ml,Dairy & Breakfast,78.0,72.0,59.45,1,17.43

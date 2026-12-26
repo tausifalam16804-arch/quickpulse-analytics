@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickPulse Analytics — Quick-Commerce Intelligence Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">QP</div>
+      <div>
+        <h1>QuickPulse Analytics</h1>
+        <p class="subtitle">Quick-Commerce Unit Economics, SLA Diagnostics, Experimentation &amp; Forecasting</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="badge" id="date-range-badge">Loading…</span>
+      <span class="badge badge-pass" id="dq-badge">DQ Check</span>
+      <button class="btn-outline" id="export-stores-btn" type="button">Export Stores CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="tab active" data-tab="overview" role="tab" aria-selected="true">Executive Overview</button>
+      <button class="tab" data-tab="unit-econ" role="tab" aria-selected="false">Unit Economics &amp; Stores</button>
+      <button class="tab" data-tab="retention" role="tab" aria-selected="false">Cohorts &amp; RFM</button>
+      <button class="tab" data-tab="experiment" role="tab" aria-selected="false">A/B Experiment Lab</button>
+      <button class="tab" data-tab="ops" role="tab" aria-selected="false">SLA &amp; Anomalies</button>
+      <button class="tab" data-tab="forecast" role="tab" aria-selected="false">Forecast &amp; Basket</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Monthly GMV &amp; Net Revenue</h2>
+            <span class="card-note">12-month trajectory with CM2% overlay</span>
+          </div>
+          <div class="chart-wrap" id="chart-monthly"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>City Performance Mix</h2>
+            <span class="card-note">GMV &amp; SLA breach rate</span>
+          </div>
+          <div class="chart-wrap" id="chart-cities"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Prescriptive Value Playbook</h2>
+          <span class="pill-total" id="playbook-total">₹0</span>
+        </div>
+        <div class="playbook-grid" id="playbook-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Unit Economics & Dark Stores -->
+    <section class="tab-panel" id="panel-unit-econ">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Per-Order Waterfall (AOV → CM2)</h2>
+            <span class="card-note">Delivered order average (₹)</span>
+          </div>
+          <div class="chart-wrap" id="chart-waterfall"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Promo Code Margin Leakage</h2>
+            <span class="card-note">Average CM2/order &amp; loss-making %</span>
+          </div>
+          <div class="chart-wrap" id="chart-promos"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head table-controls">
+          <div>
+            <h2>Dark Store Unit Economics Leaderboard</h2>
+            <span class="card-note">Annualized CM3 = CM2 − Fixed Store Overhead</span>
+          </div>
+          <div class="filters">
+            <select id="city-filter" aria-label="Filter by city">
+              <option value="ALL">All Cities</option>
+            </select>
+            <input id="store-search" type="search" placeholder="Search store code/name…">
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="stores-table">
+            <thead>
+              <tr>
+                <th data-sort="store_code">Store</th>
+                <th data-sort="city_name">City</th>
+                <th data-sort="zone_type">Zone</th>
+                <th data-sort="delivered_orders" class="num">Orders</th>
+                <th data-sort="gmv_inr" class="num">GMV</th>
+                <th data-sort="cm2_per_order_inr" class="num">CM2/Order</th>
+                <th data-sort="cm2_margin_pct" class="num">CM2 %</th>
+                <th data-sort="cm3_annual_inr" class="num">Annual CM3</th>
+                <th data-sort="sla_breach_pct" class="num">SLA Breach</th>
+                <th data-sort="avg_rating" class="num">Rating</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Cohorts & RFM -->
+    <section class="tab-panel" id="panel-retention">
+      <div class="card">
+        <div class="card-head">
+          <h2>12-Month Customer Cohort Retention (%)</h2>
+          <span class="card-note" id="cohort-summary-note"></span>
+        </div>
+        <div class="table-scroll" id="cohort-heatmap"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>K-Means RFM Revenue Concentration</h2>
+            <span class="card-note" id="rfm-meta-note"></span>
+          </div>
+          <div class="chart-wrap" id="chart-rfm"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Segment Profile Summary</h2>
+            <span class="card-note">Log-scaled Recency, Frequency &amp; Monetary</span>
+          </div>
+          <div class="table-scroll">
+            <table id="rfm-table">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th class="num">Users</th>
+                  <th class="num">Share %</th>
+                  <th class="num">Rev %</th>
+                  <th class="num">Avg Recency</th>
+                  <th class="num">Avg Freq</th>
+                  <th class="num">Avg CM2</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: A/B Experiment -->
+    <section class="tab-panel" id="panel-experiment">
+      <div class="decision-banner" id="exp-banner"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Relative Lift &amp; 95% Bootstrap CIs</h2>
+            <span class="card-note">Treatment (₹249) vs Control (₹199)</span>
+          </div>
+          <div class="chart-wrap" id="chart-ab"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Pass Membership Sanity Check</h2>
+            <span class="card-note">Non-Pass users should drive threshold lift</span>
+          </div>
+          <div class="table-scroll">
+            <table id="ab-seg-table">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th class="num">Control AOV</th>
+                  <th class="num">Treatment AOV</th>
+                  <th class="num">AOV Lift</th>
+                  <th class="num">p-value</th>
+                  <th class="num">CM2/User Lift</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card-foot-note" id="exp-sanity-note"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Full Experiment Metric Readout</h2>
+          <span class="card-note">Welch's t-test, Mann-Whitney U, 2,000 bootstrap draws</span>
+        </div>
+        <div class="table-scroll">
+          <table id="ab-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="num">Control</th>
+                <th class="num">Treatment</th>
+                <th class="num">Abs Lift</th>
+                <th class="num">Rel Lift</th>
+                <th class="num">95% CI</th>
+                <th class="num">p-value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: SLA & Anomalies -->
+    <section class="tab-panel" id="panel-ops">
+      <div class="card">
+        <div class="card-head">
+          <h2>SLA Breach Rate (&gt;15 min) — Day × Hour Heatmap</h2>
+          <span class="card-note">Peak congestion concentrated in 18:00–21:00 &amp; morning rush</span>
+        </div>
+        <div class="table-scroll" id="sla-heatmap"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Injected Incident Detection Benchmark</h2>
+            <span class="badge badge-pass" id="anom-recall-badge"></span>
+          </div>
+          <div class="table-scroll">
+            <table id="incident-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Store</th>
+                  <th>Type</th>
+                  <th>Window</th>
+                  <th class="num">Days Caught</th>
+                  <th class="num">Peak Score</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Top Multivariate Store-Day Anomalies</h2>
+            <span class="card-note" id="anom-meta-note"></span>
+          </div>
+          <div class="table-scroll">
+            <table id="anom-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Store</th>
+                  <th>Root Cause</th>
+                  <th class="num">SLA %</th>
+                  <th class="num">Neg CM2%</th>
+                  <th class="num">Subst %</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Forecast & Basket -->
+    <section class="tab-panel" id="panel-forecast">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>30-Day Holdout Backtest &amp; 14-Day Forecast</h2>
+            <span class="card-note" id="fc-best-note"></span>
+          </div>
+          <div class="chart-wrap" id="chart-forecast"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Forecast Model Benchmark</h2>
+            <span class="card-note">Lower error is better</span>
+          </div>
+          <div class="table-scroll">
+            <table id="fc-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">MAE</th>
+                  <th class="num">RMSE</th>
+                  <th class="num">MAPE %</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card-head" style="margin-top: 1.25rem;">
+            <h2>Stockout Lost GMV by Category</h2>
+            <span class="card-note" id="stockout-total-note"></span>
+          </div>
+          <div class="chart-wrap" id="chart-stockouts"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Top Market Basket Cross-Sell Rules</h2>
+          <span class="card-note" id="basket-meta-note"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="basket-table">
+            <thead>
+              <tr>
+                <th>Antecedent SKU</th>
+                <th>Consequent SKU</th>
+                <th class="num">Co-Orders</th>
+                <th class="num">Support %</th>
+                <th class="num">Confidence %</th>
+                <th class="num">Lift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    QuickPulse Analytics · Reproducible SQLite + Python + scikit-learn pipeline · Synthetic benchmark dataset (no proprietary data)
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

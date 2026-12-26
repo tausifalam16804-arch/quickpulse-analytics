@@ -1,0 +1,26 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated datasets & local SQLite warehouse (reproducible via `python -m src.pipeline`)
+data/raw/*.csv
+data/processed/*.db
+data/processed/*.sqlite
+data/processed/*.parquet
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
